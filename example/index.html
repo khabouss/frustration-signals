@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>frustration-signals playground</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 0; display: grid; grid-template-columns: 1fr 320px; min-height: 100vh; }
+    main { padding: 24px; }
+    aside { background: #111; color: #9f9; font: 12px/1.5 ui-monospace, monospace; padding: 12px; overflow: auto; }
+    .banner { background: #fde68a; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+    .error { color: #b91c1c; }
+    form { display: grid; gap: 8px; max-width: 280px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Try to get frustrated</h1>
+    <div class="banner" id="promo">Big sale! This banner does nothing. Click it, or click it fast three times.</div>
+    <button id="pay" type="button">Pay now (always fails)</button>
+    <p><a href="#other" id="nav">Go to #other</a>, then press Back quickly.</p>
+    <form id="signup" onsubmit="event.preventDefault()">
+      <input id="email" placeholder="Type something, then click elsewhere for 5 s" />
+      <button>Sign up</button>
+    </form>
+  </main>
+  <aside data-signals-ignore><div id="log">Signals appear here.</div></aside>
+  <script type="module">
+    import { watch, allDetectors } from '../dist/index.js'
+    const log = document.getElementById('log')
+    document.getElementById('pay').addEventListener('click', () => {
+      document.querySelector('main').insertAdjacentHTML('beforeend', '<p class="error" role="alert">Card declined</p>')
+    })
+    window.signals = []
+    watch({
+      detectors: allDetectors(),
+      onSignal(s) {
+        window.signals.push({ type: s.type, selector: s.selector })
+        log.insertAdjacentHTML('afterbegin', `<div>${s.type} → ${s.selector ?? '(page)'}</div>`)
+      },
+    })
+  </script>
+</body>
+</html>

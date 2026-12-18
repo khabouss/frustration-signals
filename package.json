@@ -1,0 +1,55 @@
+{
+  "name": "frustration-signals",
+  "version": "0.1.0",
+  "description": "Detect rage clicks, dead clicks, error clicks, U-turns and abandoned forms in the browser. No recording, no network, no dependencies.",
+  "keywords": [
+    "rage-click",
+    "dead-click",
+    "frustration",
+    "ux",
+    "analytics",
+    "session-replay",
+    "form-abandonment",
+    "exit-intent",
+    "user-behavior"
+  ],
+  "author": "Taha Khabouss <tahakhabouss@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khabouss/frustration-signals.git"
+  },
+  "homepage": "https://github.com/khabouss/frustration-signals#readme",
+  "bugs": {
+    "url": "https://github.com/khabouss/frustration-signals/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "size": "npm run build && esbuild dist/index.js --bundle --minify --format=esm | gzip -9 | wc -c",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
