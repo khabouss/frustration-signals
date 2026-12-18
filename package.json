@@ -1,6 +1,6 @@
 {
   "name": "frustration-signals",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Detect rage clicks, dead clicks, error clicks, U-turns and abandoned forms in the browser. No recording, no network, no dependencies.",
   "keywords": [
     "rage-click",

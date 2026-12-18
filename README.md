@@ -2,6 +2,12 @@
 
 **Know the moment someone gets stuck on your site, without recording them.**
 
+![Clicking around the example page: each frustration signal appears in a panel as onSignal receives it](https://raw.githubusercontent.com/khabouss/frustration-signals/main/docs/demo.gif)
+
+*The [example page](example/index.html), driven by real mouse and keyboard
+input. The right panel lists what `onSignal` received. The cursor dot and
+captions were added for the recording.*
+
 Session-replay tools find rage clicks by recording everything people do and
 analyzing it later. This package does the detection live, in the browser, and
 tells *your* code right away. It doesn't record or upload anything:

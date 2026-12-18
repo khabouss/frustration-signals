@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+### Documentation
+- README demo GIF, recorded on a restyled example page.
+
 ## 0.1.0
 
 First release: `watch()`, `describe()`, and eight detectors (rage click, dead click, error click, thrashed cursor, exit intent, rage scroll, U-turn, form abandon), taken from [uxaura](https://www.npmjs.com/package/uxaura) and made framework-free.
